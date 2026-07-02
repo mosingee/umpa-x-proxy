@@ -12,6 +12,9 @@ app.use((req, res, next) => {
 
 app.post("/proxy", async (req, res) => {
   try {
+    console.log("MODEL:", req.body.model);
+    console.log("MAX_TOKENS:", req.body.max_tokens);
+
     const response = await fetch("https://api.anthropic.com/v1/messages", {
       method: "POST",
       headers: {
@@ -22,6 +25,7 @@ app.post("/proxy", async (req, res) => {
       body: JSON.stringify(req.body),
     });
     const data = await response.json();
+    console.log("RESPONSE TYPE:", data.type, "MODEL:", data.model);
     res.json(data);
   } catch (err) {
     res.status(500).json({ error: err.message });
@@ -29,5 +33,4 @@ app.post("/proxy", async (req, res) => {
 });
 
 app.get("/", (req, res) => res.send("UMPA-X Proxy OK"));
-
 app.listen(process.env.PORT || 3000);
